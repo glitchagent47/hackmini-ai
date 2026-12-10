@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script src="/security.js"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hackmini AI</title>
+    
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Hackmini Team" />
+    
+    <!-- Open Graph / Social Sharing Meta Tags -->
+    <meta property="og:title" content="Hackmini AI" />
+    <meta property="og:description" content="Advanced AI assistant with a hacker aesthetic. Fast, precise, and rebellious." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://hackmini-ai.web.app" />
+    
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hackmini AI" />
+    <meta name="twitter:description" content="Advanced AI assistant with a hacker aesthetic. Fast, precise, and rebellious." />
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body class="bg-[#0a0a0a]">
+    <!-- Background Video (Outside React to prevent any stuttering during component mounts) -->
+    <video 
+      id="sui-video-bg"
+      src="/sui.mp4" 
+      playsinline
+      preload="none"
+      muted
+      onerror="this.style.display='none'"
+      style="position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1s; transform: translateZ(0);"
+    ></video>
+    
+    <div id="root" style="position: relative; z-index: 1;"></div>
+    <script src="/video-controller.js"></script>
+  </body>
+</html>
+

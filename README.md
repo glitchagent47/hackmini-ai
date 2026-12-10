@@ -1,56 +1,20 @@
-# hackmini-ai
-an ai u can use with cool features just need an ai for some files of firebase and a firebase project, everything is free just need api key
-create an env file in which u can save about 10 api keys in this manner=> VITE_GEMINI_1_API_KEY=""
-VITE_GEMINI_2_API_KEY=""
-VITE_GEMINI_3_API_KEY=""
-.....
-Also create a file named firebase.json in this format=
-{
-  "hosting": {
-    "site": "",
-    "public": "dist",
-    "cleanUrls": true,
-    "trailingSlash": false,
-    "ignore": [
-      "firebase.json",
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "headers": [
-      {
-        "source": "**/*.@(js|css|mp4|png|jpg|jpeg|gif|svg|woff|woff2|ttf|eot)",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "max-age=31536000, immutable"
-          }
-        ]
-      },
-      {
-        "source": "**",
-        "headers": [
-          {
-            "key": "X-Content-Type-Options",
-            "value": "nosniff"
-          }
-        ]
-      }
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ]
-  }
-}
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-after this create a file .firebaserc in this format=
-{
-  "projects": {
-    "default": ""
-  }
-}
+# Run and deploy your AI Studio app
 
-but in the place of default type your project site
-and other......
+This contains everything you need to run your app locally.
+
+View your app in AI Studio: https://ai.studio/apps/28e5c4d5-e176-4387-a322-502d8d2f704c
+
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`

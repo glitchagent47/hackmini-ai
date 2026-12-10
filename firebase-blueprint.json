@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Presence": {
+      "title": "User Presence",
+      "description": "Real-time user presence and heartbeat telemetry",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "uid": { "type": "string" },
+        "status": { "type": "string" },
+        "lastSeen": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "userAgent": { "type": "string" },
+        "platform": { "type": "string" }
+      },
+      "required": ["username", "status"]
+    },
+    "Ban": {
+      "title": "User Ban",
+      "description": "User restriction and ban records",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "reason": { "type": "string" },
+        "duration": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "bannedAt": { "type": "string" },
+        "bannedBy": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["username", "reason", "active"]
+    },
+    "Broadcast": {
+      "title": "System Broadcast",
+      "description": "Global announcement and system alerts",
+      "type": "object",
+      "properties": {
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "sender": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["message", "type", "active"]
+    },
+    "DirectAlert": {
+      "title": "Direct Alert",
+      "description": "Direct administrative alert to a specific user",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "message": { "type": "string" },
+        "type": { "type": "string" },
+        "timestamp": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["username", "message", "active"]
+    }
+  },
+  "firestore": {
+    "/hackmini_presence/{docId}": {
+      "schema": { "$ref": "#/entities/Presence" },
+      "description": "Presence documents per username"
+    },
+    "/hackmini_bans/{docId}": {
+      "schema": { "$ref": "#/entities/Ban" },
+      "description": "Ban records per target"
+    },
+    "/hackmini_broadcasts/{docId}": {
+      "schema": { "$ref": "#/entities/Broadcast" },
+      "description": "System broadcast messages"
+    },
+    "/hackmini_direct_alerts/{docId}": {
+      "schema": { "$ref": "#/entities/DirectAlert" },
+      "description": "Direct alert messages per username"
+    },
+    "/hackmini_kicks/{docId}": {
+      "description": "Real-time kick records per target session"
+    },
+    "/hackmini_whisper_logs/{docId}": {
+      "description": "Historical audit logs of whispers and user acknowledgments"
+    }
+  }
+}
